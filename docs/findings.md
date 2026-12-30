@@ -47,6 +47,12 @@ I placed the input in the password field because the username is also used in th
 
 A user can log in as Bob without providing Bob's actual password. The application treats a successful query result as proof that the submitted account was authenticated.
 
+### Screenshot
+
+![Bob's authenticated profile](screenshots/01-login-result.png)
+
+*Figure 1. Bob's profile displayed during the documented login-bypass demonstration.*
+
 ### Recommended Mitigation
 
 Use a parameterized query so the database treats the username and password as values:
@@ -87,6 +93,16 @@ The wildcard matches the post bodies in the sample database. Since the visibilit
 ### Impact
 
 A logged-in user can view David's and Ella's private posts along with the public posts. The privacy check is part of SQL that user input can alter.
+
+### Screenshots
+
+![Normal public feed](screenshots/02-public-feed.png)
+
+*Figure 2. The normal home feed displays public posts from Alice, Bob, and Charlie before the search results are displayed.*
+
+![Search results containing private posts](screenshots/03-private-posts.png)
+
+*Figure 3. Search results include David's and Ella's private posts alongside the public posts.*
 
 ### Recommended Mitigation
 
@@ -133,6 +149,16 @@ The `remove_select_insert()` filter does not prevent this because the input reli
 ### Impact
 
 Bob's session can change Alice's password without providing Alice's credentials or Bob's actual old password. The session-derived username cannot protect the update when another input can replace the query's conditions.
+
+### Screenshots
+
+![Successful password update from Bob's session](screenshots/04-password-update.png)
+
+*Figure 4. The application displays “Successful update!” while the Name field shows Bob.*
+
+![Alice's authenticated profile](screenshots/05-alice-login.png)
+
+*Figure 5. Alice's profile displayed during the subsequent login in the password-change demonstration.*
 
 ### Recommended Mitigation
 
@@ -186,6 +212,12 @@ app.config['SESSION_COOKIE_HTTPONLY'] = False
 ### Impact
 
 A user viewing a page containing the description can execute the stored script under the application's origin. In this lab, the script can expose the session cookie. A captured cookie may allow access to the associated account while the session remains valid.
+
+### Screenshot
+
+![Local listener with the request line redacted](screenshots/06-stored-xss.png)
+
+*Figure 6. The local HTTP listener during the stored XSS demonstration, with the request line and cookie value redacted.*
 
 ### Recommended Mitigation
 
